@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Completed tasks{% endblock %}
+
+{% block body %}
+
+<h1>Completed tasks</h1>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            <s>{{ task.name }}</s>
+            <a href="{% url 'update-todo' task.id %}">Edit</a>
+            <a href="{% url 'delete-todo' task.id %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No completed tasks</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'todo-list' %}">Back to tasks</a>
+
+{% endblock %}

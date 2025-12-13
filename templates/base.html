@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Todo{% endblock %}</title>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'todo-list' %}">My tasks</a> |
+        <a href="{% url 'todo-completed' %}">Completed</a>
+    </nav>
+
+    <hr>
+
+    {% block body %}{% endblock %}
+
+</body>
+</html>
