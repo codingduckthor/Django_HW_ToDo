@@ -2,8 +2,6 @@ from django.urls import path
 
 from .views import TodoView, TaskUpdateView, TaskDeleteView, CompletedTodo
 
-# , CheckView
-
 urlpatterns = [
     path("", TodoView.as_view(), name="todo-list"),
     path("completed/", CompletedTodo.as_view(), name="todo-completed"),

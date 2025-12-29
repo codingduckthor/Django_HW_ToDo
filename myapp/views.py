@@ -4,32 +4,31 @@ from django.http import HttpResponseRedirect
 
 from django.views.generic import UpdateView, DeleteView, ListView
 
-from myapp.models import Task
 from .forms import *
 
 class TodoView(ListView):
     model = Task
     template_name = "app/index.html"
     context_object_name = 'tasks'
-
-    paginate_by = 6
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["form"] = TaskForm
-        return context
+    paginate_by = 3
 
     def get_queryset(self):
         return Task.objects.filter(complete=False).order_by('-created')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["form"] = TaskForm()
+        return context
+
     def post(self, request, *args, **kwargs):
         form = TaskForm(request.POST)
         if form.is_valid():
-            # <process form cleaned data>
             form.save()
             return HttpResponseRedirect(reverse('todo-list'))
 
-        return render(request, self.template_name, {'form': form})
+        self.object_list = self.get_queryset()
+        context = self.get_context_data(form=form)
+        return self.render_to_response(context)
 
 
 class CompletedTodo(ListView):
@@ -37,7 +36,7 @@ class CompletedTodo(ListView):
     template_name = "app/completed.html"
     context_object_name = 'tasks'
 
-    paginate_by = 6
+    paginate_by = 2
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -50,7 +49,6 @@ class CompletedTodo(ListView):
     def post(self, request, *args, **kwargs):
         form = TaskForm(request.POST)
         if form.is_valid():
-            # <process form cleaned data>
             form.save()
             return HttpResponseRedirect(reverse('todo-list'))
 
@@ -72,14 +70,3 @@ class TaskDeleteView(DeleteView):
         context = super().get_context_data(**kwargs)
         context["task"] = Task.objects.get(pk=self.kwargs["pk"])
         return context
-
-
-def CheckView(request, pk):
-    task = Task.objects.get(id=pk)
-    form = TaskUpdateCheckForm(instance=task)
-
-    if request.method == 'POST':
-        form = TaskUpdateCheckForm(request.POST, instance=task)
-        if form.is_valid():
-            form.save()
-            return HttpResponseRedirect(reverse('todo-list'))

@@ -1,19 +1,41 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Todo{% endblock %}</title>
+
+    <title>
+        {% block title %}Todo{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
 </head>
+
 <body>
 
+    {% block navbar %}
     <nav>
         <a href="{% url 'todo-list' %}">My tasks</a> |
         <a href="{% url 'todo-completed' %}">Completed</a>
     </nav>
+    {% endblock %}
 
     <hr>
 
-    {% block body %}{% endblock %}
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+
+    <hr>
+
+    {% block footer %}
+    <footer>
+        <p>Todo App © 2025</p>
+    </footer>
+    {% endblock %}
+
+    <script src="{% static 'myapp/js/bootstrap.bundle.min.js' %}"></script>
 
 </body>
 </html>
+
