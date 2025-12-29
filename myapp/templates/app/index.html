@@ -17,7 +17,8 @@
 <ul>
     {% for task in tasks %}
         <li>
-            {{ task.name }}
+<!--фильтр для вывода названия задания в верхнем регистре-->
+            {{ task.name|upper}}
             <a href="{% url 'update-todo' task.id %}">Edit</a>
             <a href="{% url 'delete-todo' task.id %}">Delete</a>
         </li>
